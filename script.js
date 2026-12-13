@@ -51,6 +51,7 @@ const REAL = {
      which is true right now, so it ships. */
   shows: [
     { date: "10 Oct", city: "NYC", venue: "SoHo Live", href: "https://tickets.venuepilot.com/e/breaking-sound-presents-2026-10-10-soho-live-new-york-319627", sold: false },
+    { date: "30 Dec", time: "6pm", city: "NYC", venue: "Arlene's Grocery", href: "https://aftontickets.com/event/buyticket/57jml1o89v/nye-eve-w-something-bluehey-againrescue-petsjessica-woodlee", sold: false },
   ],
 
   /* LIVE — photos from stage. The Live section stays hidden
@@ -510,7 +511,7 @@ if (upcoming.length) {
     .map(
       (s) => `
       <li class="show">
-        <span class="show-date">${field(s.date, "date")}</span>
+        <span class="show-date">${field(s.date, "date")}${s.time ? ` · ${escapeHtml(s.time)}` : ""}</span>
         <span class="show-where">
           <span class="show-city">${field(s.venue, "venue")}</span>
           <span class="show-venue">${field(s.city, "city")}</span>
