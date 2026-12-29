@@ -28,23 +28,28 @@
     songAt = Math.floor(Math.random() * Math.max(songs.length, 1));
   });
 
+  function today(){
+    var d = new Date(), pad = function(n){ return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  }
   function upcoming(){
-    var today = new Date(), pad = function(n){ return (n < 10 ? '0' : '') + n; };
-    var iso = today.getFullYear() + '-' + pad(today.getMonth() + 1) + '-' + pad(today.getDate());
+    var iso = today();
     return (C.shows || []).filter(function(s){ return String(s.date) >= iso; })
       .sort(function(a, b){ return a.date < b.date ? -1 : 1; });
   }
+  // Upcoming shows first (soonest on top), then past ones crossed out (latest on top).
   function showLines(){
-    var out = upcoming()
-      .map(function(s){
-        var d = String(s.date).split('-');
-        var line = { label:d[2] + '.' + d[1] + (s.time ? ' · ' + s.time : '') + (s.tickets ? ' · tickets' : ''),
-                     text:[s.venue, s.city].filter(Boolean).join(', ') };
-        if (s.tickets) line.link = s.tickets;
-        return line;
-      });
-    if (C.showsFooter) out.push(C.showsFooter);
-    return out;
+    var iso = today();
+    var past = (C.shows || []).filter(function(s){ return String(s.date) < iso; })
+      .sort(function(a, b){ return a.date < b.date ? 1 : -1; });
+    var out = upcoming().concat(past).map(function(s){
+      var d = String(s.date).split('-'), done = String(s.date) < iso;
+      var line = { label:d[2] + '.' + d[1] + (s.time ? ' · ' + s.time : '') + (s.tickets && !done ? ' · tickets' : ''),
+                   text:[s.venue, s.city].filter(Boolean).join(', '), past:done };
+      if (s.tickets && !done) line.link = s.tickets;
+      return line;
+    });
+    return out.concat(C.showsFooter || []);
   }
   function linesFor(k){
     if (broken) return ['content.json has a typo, so nothing could load. See the HOW TO EDIT notes at the top of that file.'];
@@ -111,6 +116,7 @@
     linesFor(k).forEach(function(t){
       if (!t || typeof t !== 'object') t = { text:String(t) };
       var d = document.createElement('div'), box = d;
+      if (t.past){ d.className = 'past'; d.setAttribute('aria-label', 'Played: ' + (t.label || '') + ' ' + (t.text || '')); }
       if (SAFE.test(t.link || '')){
         box = document.createElement('a');
         box.href = t.link;

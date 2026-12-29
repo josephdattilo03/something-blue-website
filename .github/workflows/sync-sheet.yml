@@ -1,0 +1,32 @@
+name: Sync shows and links from Google Sheet
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"   # every 15 minutes (GitHub may run it a few minutes late)
+  workflow_dispatch: {}      # "Run workflow" button on the Actions tab, to update right now
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-sheet
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Fails (red X, and GitHub emails the repo owner) if the sheet has a mistake; content.json is left as it was.
+      - name: Check the sheet and copy it into content.json
+        run: python3 .github/scripts/sync_sheet.py
+
+      - name: Commit changes
+        run: |
+          git add content.json
+          if git diff --cached --quiet; then echo "Sheet unchanged."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update shows and links from Google Sheet"
+          git pull --rebase -q && git push

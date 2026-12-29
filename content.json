@@ -1,34 +1,39 @@
 {
   "HOW TO EDIT": [
-    "Change the words between quotes. Keep the quotes, commas and brackets exactly as they are.",
-    "Every item in a list needs a comma after it, except the last one.",
-    "A line looks like { \"label\": \"Instagram\", \"text\": \"Clips and live sets\", \"link\": \"https://...\" }. label (small caps on top) and link are optional; plain \"text in quotes\" works too.",
-    "Shows: write the date as YEAR-MONTH-DAY (2026-12-30). Shows disappear from the site by themselves after their date.",
-    "If the site shows 'content.json has a typo', paste this file into jsonlint.com to find the mistake."
+    "Shows and panel links are edited in the Google Sheet, not here: https://docs.google.com/spreadsheets/d/1MUg3aKbXV0AMKebLb_ifcZ87GHNtQJT8m0Msh-kQnow",
+    "Every 15 minutes a GitHub Action copies the sheet into this file. If the sheet has a mistake, nothing changes and the Action run shows what to fix.",
+    "Anything you change below by hand in listen, shows, showsFooter, onTape or contact is overwritten by the sheet."
   ],
 
   "google": {
     "photosFolderId": "1pSRf4rVPJB3liMmbcrSHKMpdUEMiCzeZ",
-    "songsFolderId": "1P5rvB4xbQYgaC74vqXfNjRgdb_XcLw4c"
+    "songsFolderId": "1P5rvB4xbQYgaC74vqXfNjRgdb_XcLw4c",
+    "contentSheetId": "1MUg3aKbXV0AMKebLb_ifcZ87GHNtQJT8m0Msh-kQnow",
+    "showsTabGid": "0",
+    "linksTabGid": "1"
   },
 
   "listen": [
-    { "label": "Bandcamp", "text": "Hear our recordings and follow for new music", "link": "https://somethingbluetheband.bandcamp.com" }
+    {"label": "Bandcamp", "text": "Hear our recordings and follow for new music", "link": "https://somethingbluetheband.bandcamp.com"}
   ],
 
   "shows": [
-    { "date": "2026-12-30", "time": "6pm", "venue": "Arlene's Grocery", "city": "New York", "tickets": "https://aftontickets.com/event/buyticket/57jml1o89v/nye-eve-w-something-bluehey-againrescue-petsjessica-woodlee" }
+    {"date": "2026-10-10", "venue": "SoHo Live", "city": "New York", "tickets": "https://tickets.venuepilot.com/e/breaking-sound-presents-2026-10-10-soho-live-new-york-319627"},
+    {"date": "2026-12-30", "time": "6pm", "venue": "Arlene's Grocery", "city": "New York", "tickets": "https://aftontickets.com/event/buyticket/57jml1o89v/nye-eve-w-something-bluehey-againrescue-petsjessica-woodlee"}
   ],
-  "showsFooter": "More dates soon",
+
+  "showsFooter": [
+    {"text": "More dates soon"}
+  ],
 
   "onTape": [
-    { "label": "Instagram", "text": "Clips and live sets", "link": "https://www.instagram.com/somethingblue_theband" },
-    { "label": "TikTok", "text": "@somethingblueofficial", "link": "https://www.tiktok.com/@somethingblueofficial" }
+    {"label": "Instagram", "text": "Clips and live sets", "link": "https://www.instagram.com/somethingblue_theband"},
+    {"label": "TikTok", "text": "@somethingblueofficial", "link": "https://www.tiktok.com/@somethingblueofficial"}
   ],
 
   "contact": [
-    { "label": "Bookings", "text": "somethingblue.shade@gmail.com", "link": "mailto:somethingblue.shade@gmail.com" },
-    { "label": "Instagram", "text": "@somethingblue_theband", "link": "https://www.instagram.com/somethingblue_theband" }
+    {"label": "Bookings", "text": "somethingblue.shade@gmail.com", "link": "mailto:somethingblue.shade@gmail.com"},
+    {"label": "Instagram", "text": "@somethingblue_theband", "link": "https://www.instagram.com/somethingblue_theband"}
   ],
 
   "fallbackPhotos": [

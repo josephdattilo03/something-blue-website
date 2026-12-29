@@ -141,6 +141,7 @@ button{font-family:var(--font)}
 }
 /* panel links: whole row is the target, arrow on the right, accent colour on hover */
 .lines div:has(>a){padding:0}
+.lines .past span{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.5}
 .lines a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;color:inherit;text-decoration:none;transition:color .25s ease}
 .lines a::after{content:"\2197";flex:none;font-size:15px;opacity:.45;transition:transform .25s cubic-bezier(.2,.8,.2,1),opacity .25s ease}
 .lines a[href^="mailto:"]::after{content:"\2192"}
