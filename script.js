@@ -15,11 +15,23 @@
   var broken = false;
 
   function shuffle(a){ for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  // Shows and links come live from the Google Sheet. If it can't be read or any row is wrong,
+  // nothing from it is used and the copy in content.json stays on screen.
+  function loadSheet(){
+    var g = C.google || {}, base = 'https://docs.google.com/spreadsheets/d/' + g.contentSheetId + '/export?format=csv&gid=';
+    function tab(gid){ return fetch(base + gid, { cache:'no-cache' }).then(function(r){ if (!r.ok) throw new Error('sheet ' + r.status); return r.text(); }); }
+    if (!g.contentSheetId) return;
+    return Promise.all([tab(g.showsTabGid), tab(g.linksTabGid)]).then(function(t){
+      var res = parseSheet(t[0], t[1]);
+      if (res.errors){ console.warn('Google Sheet has mistakes, so the site is using content.json instead:\n- ' + res.errors.join('\n- ')); return; }
+      Object.keys(res.content).forEach(function(k){ C[k] = res.content[k]; });
+    }).catch(function(e){ console.warn('Google Sheet could not be read, using content.json:', e); });
+  }
   function getJSON(url){ return fetch(url, { cache:'no-cache' }).then(function(r){ if (!r.ok) throw new Error(url + ' ' + r.status); return r.json(); }); }
 
   // media.json is written by the "Sync from Google Drive" GitHub Action; never edit it by hand.
   var ready = Promise.all([
-    getJSON('content.json').then(function(j){ C = j; }, function(e){ broken = true; console.error('content.json could not be read:', e); }),
+    getJSON('content.json').then(function(j){ C = j; return loadSheet(); }, function(e){ broken = true; console.error('content.json could not be read:', e); }),
     getJSON('media.json').catch(function(){ return {}; })
   ]).then(function(r){
     var m = r[1] || {};

@@ -3,8 +3,9 @@
 ## Editing the site (no coding needed)
 
 **Shows and panel links** are edited in the [Website Dynamic Content sheet](https://docs.google.com/spreadsheets/d/1MUg3aKbXV0AMKebLb_ifcZ87GHNtQJT8m0Msh-kQnow) (its *Read me* tab has the rules).
-Every 15 minutes the **Sync shows and links from Google Sheet** Action checks the sheet and copies it into `content.json`.
-It is strict: if any row breaks a rule, the site keeps its last correct content and the Action run fails, listing each mistake by tab and row.
+The site reads it every time someone opens the page (`sheet.js` checks it). It is strict: if any row breaks a rule, or Google can't be reached,
+the site ignores the sheet and shows the backup copy in `content.json`, and the browser console lists each mistake by tab and row.
+Rule check: `node tests/sheet.test.js`.
 The sheet must stay viewable by anyone with the link. Shows stay on the site after their date, crossed out.
 
 **Photos** and **drum-kit songs** come from two Google Drive folders (IDs in `content.json` under `google`).

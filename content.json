@@ -1,8 +1,8 @@
 {
   "HOW TO EDIT": [
     "Shows and panel links are edited in the Google Sheet, not here: https://docs.google.com/spreadsheets/d/1MUg3aKbXV0AMKebLb_ifcZ87GHNtQJT8m0Msh-kQnow",
-    "Every 15 minutes a GitHub Action copies the sheet into this file. If the sheet has a mistake, nothing changes and the Action run shows what to fix.",
-    "Anything you change below by hand in listen, shows, showsFooter, onTape or contact is overwritten by the sheet."
+    "The site reads the sheet every time someone opens it. If the sheet has a mistake or Google can't be reached, the site shows the backup copy below instead (listen, shows, showsFooter, onTape, contact).",
+    "The backup copy is not updated automatically. Ask whoever maintains the site to refresh it now and then."
   ],
 
   "google": {
@@ -14,7 +14,7 @@
   },
 
   "listen": [
-    {"label": "Bandcamp", "text": "Hear our recordings and follow for new music", "link": "https://somethingbluetheband.bandcamp.com"}
+    {"label": "Bandcamp", "text": "Demos & Live Recordings", "link": "https://somethingbluetheband.bandcamp.com"}
   ],
 
   "shows": [
@@ -22,9 +22,7 @@
     {"date": "2026-12-30", "time": "6pm", "venue": "Arlene's Grocery", "city": "New York", "tickets": "https://aftontickets.com/event/buyticket/57jml1o89v/nye-eve-w-something-bluehey-againrescue-petsjessica-woodlee"}
   ],
 
-  "showsFooter": [
-    {"text": "More dates soon"}
-  ],
+  "showsFooter": [],
 
   "onTape": [
     {"label": "Instagram", "text": "Clips and live sets", "link": "https://www.instagram.com/somethingblue_theband"},
