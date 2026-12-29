@@ -2,175 +2,269 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>Something Blue</title>
   <meta name="description" content="Something Blue... the band" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%F0%9F%9F%A6</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Karla:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Archivo+Black&display=swap" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-
-  <header class="nav" id="nav">
-    <a class="brand" href="#top">Something Blue</a>
-    <nav class="nav-links" id="navLinks" aria-label="Primary">
-      <a href="#shows">Shows</a>
-      <a href="#record">Record</a>
-      <a href="#band">Band</a>
-      <a href="#stay" class="nav-cta">Newsletter</a>
+<div class="app">
+  <header class="top" id="top">
+    <div class="name">something blue</div>
+    <nav class="nav" aria-label="Sections" id="nav">
+      <button data-k="listen">listen</button>
+      <button data-k="shows">shows</button>
+      <button data-k="videos">on tape</button>
+      <button data-k="say">contact</button>
     </nav>
-    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
-      <span></span><span></span><span></span>
-    </button>
+    <div class="modes" aria-hidden="true"></div><!-- empty: keeps the nav centred -->
   </header>
 
-  <main id="main">
+  <main class="wrap" id="wrap">
+    <div class="stage land" id="stage">
 
-    <!-- ══ THE WATERLINE ══ the signature. one drawn line that is
-         both an ocean swell and a waveform. it needs no assets. ══ -->
-    <section class="hero" id="top">
-      <canvas class="sea" id="sea" aria-hidden="true"></canvas>
+      <!-- truss -->
+      <svg class="el truss only-land" style="--lx:0px;--ly:16px" width="1280" height="60" viewBox="0 0 1280 60" aria-hidden="true">
+        <path d="M120 14 H1160 M120 32 H1160" stroke="#fff" stroke-width="1.2" opacity=".7"/>
+        <path d="M120 32 L160 14 L200 32 L240 14 L280 32 L320 14 L360 32 L400 14 L440 32 M840 32 L880 14 L920 32 L960 14 L1000 32 L1040 14 L1080 32 L1120 14 L1160 32" fill="none" stroke="#fff" stroke-width="1" opacity=".35"/>
+        <path d="M200 32 V40 M1080 32 V40" stroke="#fff" stroke-width="1.2"/>
+        <rect x="184" y="40" width="32" height="18" rx="3" fill="#0A0F2E" stroke="#fff" stroke-width="1.2"/><ellipse cx="200" cy="58" rx="12" ry="3" fill="#F2C14E"/>
+        <rect x="1064" y="40" width="32" height="18" rx="3" fill="#0A0F2E" stroke="#fff" stroke-width="1.2"/><ellipse cx="1080" cy="58" rx="12" ry="3" fill="#F2C14E"/>
+      </svg>
+      <svg class="el truss only-port" style="--px:0px;--py:10px" width="720" height="60" viewBox="0 0 720 60" aria-hidden="true">
+        <path d="M40 14 H680 M40 32 H680" stroke="#fff" stroke-width="1.2" opacity=".7"/>
+        <path d="M40 32 L80 14 L120 32 L160 14 L200 32 M520 32 L560 14 L600 32 L640 14 L680 32" fill="none" stroke="#fff" stroke-width="1" opacity=".35"/>
+        <path d="M120 32 V40 M600 32 V40" stroke="#fff" stroke-width="1.2"/>
+        <rect x="104" y="40" width="32" height="18" rx="3" fill="#0A0F2E" stroke="#fff" stroke-width="1.2"/><ellipse cx="120" cy="58" rx="12" ry="3" fill="#F2C14E"/>
+        <rect x="584" y="40" width="32" height="18" rx="3" fill="#0A0F2E" stroke="#fff" stroke-width="1.2"/><ellipse cx="600" cy="58" rx="12" ry="3" fill="#F2C14E"/>
+      </svg>
 
-      <div class="hero-sky">
-        <h1 class="wordmark">
-          <span class="wm-something">Something</span>
-          <span class="wm-blue">Blue</span>
-        </h1>
+      <!-- beams -->
+      <div class="lights" aria-hidden="true">
+        <div class="beam only-land" id="bL1" style="left:100px;top:76px;width:200px;height:504px"><svg width="200" height="504" viewBox="0 0 200 514" preserveAspectRatio="none"><path d="M88 0 H112 L200 514 H0 Z" fill="#FFF3C4" opacity=".14"/></svg></div>
+        <div class="beam only-land" id="bR1" style="left:980px;top:76px;width:200px;height:504px"><svg width="200" height="504" viewBox="0 0 200 514" preserveAspectRatio="none"><path d="M88 0 H112 L200 514 H0 Z" fill="#FFF3C4" opacity=".14"/></svg></div>
+        <div class="beam only-port" id="bL2" style="left:20px;top:68px;width:200px;height:932px"><svg width="200" height="932" viewBox="0 0 200 514" preserveAspectRatio="none"><path d="M88 0 H112 L200 514 H0 Z" fill="#FFF3C4" opacity=".14"/></svg></div>
+        <div class="beam only-port" id="bR2" style="left:500px;top:68px;width:200px;height:932px"><svg width="200" height="932" viewBox="0 0 200 514" preserveAspectRatio="none"><path d="M88 0 H112 L200 514 H0 Z" fill="#FFF3C4" opacity=".14"/></svg></div>
       </div>
 
-      <!-- ══ NOW ══ a signpost, not a headline. It counts the
-           notices and points down at them; the gallery below owns
-           every one of them, photo and all. Put the notice's words
-           here as well and the page says the same thing twice —
-           that is the exact mistake this replaced.
-
-           Structural, too: the hero's grid ends on this block and
-           the drawn waterline is placed by its top edge, so this is
-           what holds the horizon at 79% of the hero. Empty it, or
-           grow it, and the sea moves. Keep its height. -->
-      <div class="hero-water" id="heroWater">
-        <section class="now" aria-labelledby="nowHeading">
-          <h2 class="now-heading" id="nowHeading">Now</h2>
-          <div class="now-body" id="nowBody"></div>
-        </section>
-      </div>
-    </section>
-
-    <!-- ══ THE DESCENT ══ everything below the waterline shares one
-         gradient so the page keeps sinking after the canvas stops.
-         Sections are transparent; this wrapper is the water. ══ -->
-    <div class="depths">
-
-    <!-- ══ NOTICES ══ every notice, photo and all. Now, at the
-         waterline, only counts them and points here (no headline),
-         so nothing on this page is said twice. Hidden entirely when
-         there are none. ══ -->
-    <section class="band-section notices-section" id="notices" hidden>
-      <div class="inner">
-        <div class="head notices-head">
-          <div>
-            <p class="eyebrow" id="noticesCount"></p>
-            <h2 class="title">Notices</h2>
-          </div>
-          <div class="gallery-nav" id="galleryNav" hidden>
-            <button class="gallery-btn" id="galleryPrev" type="button" aria-label="Previous notice">&larr;</button>
-            <button class="gallery-btn" id="galleryNext" type="button" aria-label="Next notice">&rarr;</button>
-          </div>
-        </div>
-
-        <div class="gallery" id="gallery">
-          <ul class="gallery-track" id="galleryTrack"></ul>
-        </div>
-
-        <ol class="gallery-dots" id="galleryDots" hidden></ol>
-      </div>
-    </section>
-
-    <!-- ══ LIVE ══ only renders once real photos exist ══ -->
-    <section class="band-section live-section" id="liveSection" hidden>
-      <div class="inner">
-        <div class="head">
-          <p class="eyebrow">On stage</p>
-          <h2 class="title">Live</h2>
-        </div>
-        <ul class="live-strip" id="liveStrip" aria-label="Something Blue live"></ul>
-      </div>
-    </section>
-
-    <!-- ══ SHOWS ══ dates expire, so they come first ══ -->
-    <section class="band-section" id="shows">
-      <div class="inner">
-        <div class="head">
-          <p class="eyebrow" id="showsEyebrow"></p>
-          <h2 class="title">Shows</h2>
-        </div>
-        <div id="showsBody"></div>
-      </div>
-    </section>
-
-    <!-- ══ THE RECORD ══ becomes "Listen" once a player exists ══ -->
-    <section class="band-section" id="record">
-      <div class="inner">
-        <div class="head">
-          <p class="eyebrow" id="recordEyebrow">In progress</p>
-          <h2 class="title" id="recordTitle">Songs</h2>
-        </div>
-
-        <div class="record-grid">
-          <div class="player" id="player"></div>
-          <div class="record-detail">
-            <div id="recordBlurb"></div>
-            <dl class="record-facts" id="recordFacts"></dl>
-            <p class="record-cta" id="recordCta"></p>
+      <!-- banner with the eye -->
+      <div class="el" style="--lx:440px;--ly:48px;--px:160px;--py:40px">
+        <div class="banner">
+          <div class="fly" id="fly">
+            <button class="eyebtn" id="eyeBtn" aria-label="The Something Blue eye. Tap to make it wink">
+              <svg width="400" height="220" viewBox="0 0 400 220" aria-hidden="true">
+                <g class="frame">
+                  <path d="M50 0 V18 M350 0 V18" stroke="#fff" stroke-width="1.2"/>
+                  <rect x="10" y="18" width="380" height="190" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-width="1.2"/>
+                </g>
+                <g transform="translate(200 113) scale(1.4) translate(-100 -100)">
+                  <defs><clipPath id="bc"><path d="M18 100 C60 52 140 52 182 100 C140 148 60 148 18 100 Z"/></clipPath></defs>
+                  <path d="M18 100 C60 52 140 52 182 100 C140 148 60 148 18 100 Z" fill="#fff"/>
+                  <g clip-path="url(#bc)">
+                    <g id="iris">
+                      <!-- logo pending: the iris just says it -->
+                      <circle class="bgfill" cx="100" cy="106" r="32" fill="#1426E8"/>
+                      <text x="100" y="104" text-anchor="middle" font-family="'Archivo Black', 'Arial Black', sans-serif" font-size="11" fill="#fff">LOGO</text>
+                      <text x="100" y="115" text-anchor="middle" font-family="'Archivo Black', 'Arial Black', sans-serif" font-size="7.4" fill="#fff">PENDING</text>
+                    </g>
+                    <path d="M0 0 H200 V86 C150 79 50 79 0 86 Z" fill="#fff"/>
+                    <path id="lidCover" d="M0 0 H200 V200 H0 Z" fill="#fff" visibility="hidden"/>
+                  </g>
+                  <path id="lidOpen" d="M30 88 C65 79 135 79 170 88" fill="none" stroke="#0A0F2E" stroke-width="2.2" stroke-linecap="round"/>
+                  <path id="lidShut" d="M18 100 C60 110 140 110 182 100" fill="none" stroke="#0A0F2E" stroke-width="2.2" stroke-linecap="round" visibility="hidden"/>
+                  <path d="M18 100 C60 52 140 52 182 100 C140 148 60 148 18 100 Z" fill="none" stroke="#0A0F2E" stroke-width="2.2" stroke-linejoin="round"/>
+                </g>
+              </svg>
+            </button>
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- ══ THE BAND ══ -->
-    <section class="band-section" id="band">
-      <div class="inner">
-        <div class="head">
-          <p class="eyebrow" id="bandSince"></p>
-          <h2 class="title">The band</h2>
-        </div>
+      <!-- floors -->
+      <svg class="el only-land" style="--lx:0px;--ly:580px" width="1280" height="140" viewBox="0 0 1280 140" aria-hidden="true">
+        <path class="floorline" pathLength="1000" d="M0 10 H1280" stroke="#fff" stroke-width="1.5"/>
+        <g class="fadein">
+          <path d="M450 12 H810 L846 52 H414 Z" fill="#8C2A2A" stroke="#fff" stroke-width="1"/>
+          <path d="M462 18 H798 L824 46 H436 Z" fill="none" stroke="#F3E9D2" stroke-width="1" opacity=".8"/>
+          <path d="M560 26 L630 26 L640 38 L550 38 Z M680 26 L750 26 L762 38 L670 38 Z" fill="none" stroke="#F2C14E" stroke-width="1" opacity=".9"/>
+        </g>
+      </svg>
+      <svg class="el only-port" style="--px:0px;--py:630px" width="720" height="400" viewBox="0 0 720 400" aria-hidden="true">
+        <g class="fadein">
+          <rect x="150" y="10" width="420" height="60" fill="rgba(255,255,255,.06)" stroke="#fff" stroke-width="1.5"/>
+          <path d="M150 10 H570" stroke="#fff" stroke-width="1.5"/>
+          <path d="M210 70 V360 M510 70 V360" stroke="#fff" stroke-width="1" opacity=".25"/>
+          <path d="M190 14 H530 L548 30 H172 Z" fill="#8C2A2A" stroke="#fff" stroke-width="1"/>
+        </g>
+        <path class="floorline" pathLength="1000" d="M0 370 H720" stroke="#fff" stroke-width="1.5"/>
+      </svg>
 
-        <div class="band-grid" id="bandBio"></div>
-
-        <ul class="members" id="members"></ul>
+      <!-- amp -->
+      <div class="el" style="--lx:90px;--ly:334px;--px:20px;--py:770px;--ps:.9">
+        <button class="gear amp drop" data-k="listen" data-cx="95" style="animation-delay:1.1s" aria-label="Amp: listen">
+          <svg width="210" height="256" viewBox="0 0 210 256" aria-hidden="true">
+            <g class="waves"><path d="M188 120 q12 18 0 36 M200 108 q20 30 0 60" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></g>
+            <path d="M70 14 V6 H120 V14" fill="none" stroke="#fff" stroke-width="2"/>
+            <rect x="10" y="14" width="170" height="50" rx="5" fill="#0A0F2E" stroke="#fff" stroke-width="1.5"/>
+            <rect x="18" y="22" width="154" height="34" rx="2" fill="#F2C14E"/>
+            <circle cx="34" cy="39" r="5.5" fill="#0A0F2E"/><circle cx="52" cy="39" r="5.5" fill="#0A0F2E"/><circle cx="70" cy="39" r="5.5" fill="#0A0F2E"/><circle cx="88" cy="39" r="5.5" fill="#0A0F2E"/><circle cx="106" cy="39" r="5.5" fill="#0A0F2E"/>
+            <rect x="124" y="33" width="10" height="12" rx="2" fill="#0A0F2E"/><circle cx="156" cy="39" r="4" fill="#E23B2E"/>
+            <rect x="10" y="70" width="170" height="184" rx="5" fill="#0A0F2E" stroke="#fff" stroke-width="1.5"/>
+            <rect x="20" y="80" width="150" height="164" rx="3" fill="#F3E9D2"/>
+            <path d="M20 100 L40 80 M20 130 L70 80 M20 160 L100 80 M20 190 L130 80 M20 220 L160 80 M28 244 L170 102 M58 244 L170 132 M88 244 L170 162 M118 244 L170 192 M148 244 L170 222" stroke="#0A0F2E" stroke-width=".6" opacity=".12"/>
+            <circle class="cone" cx="57" cy="122" r="30" fill="rgba(10,15,46,.08)" stroke="#0A0F2E" stroke-width="1" opacity=".6"/>
+            <circle class="cone" cx="133" cy="122" r="30" fill="rgba(10,15,46,.08)" stroke="#0A0F2E" stroke-width="1" opacity=".6"/>
+            <circle class="cone" cx="57" cy="202" r="30" fill="rgba(10,15,46,.08)" stroke="#0A0F2E" stroke-width="1" opacity=".6"/>
+            <circle class="cone" cx="133" cy="202" r="30" fill="rgba(10,15,46,.08)" stroke="#0A0F2E" stroke-width="1" opacity=".6"/>
+            <rect x="76" y="232" width="38" height="8" rx="1" fill="#F2C14E"/>
+            <rect x="8" y="68" width="10" height="10" fill="#fff"/><rect x="172" y="68" width="10" height="10" fill="#fff"/><rect x="8" y="246" width="10" height="10" fill="#fff"/><rect x="172" y="246" width="10" height="10" fill="#fff"/>
+          </svg>
+          <span class="lab amplab" style="top:274px">listen</span>
+        </button>
       </div>
-    </section>
 
-    <!-- ══ STAY CLOSE ══ the list has a real job: the record ══ -->
-    <section class="band-section" id="stay">
-      <div class="inner stay-inner">
-        <h2 class="title stay-title">Stay close.</h2>
-        <form class="signup" id="signup" novalidate>
-          <label class="visually-hidden" for="email">Email address</label>
-          <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" required />
-          <button type="submit" class="btn">Join the list</button>
-        </form>
-        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
-        <div id="formNote"></div>
+      <!-- guitar -->
+      <div class="el" style="--lx:312px;--ly:354px;--px:225px;--py:788px;--ps:.9">
+        <button class="gear gtr drop" data-k="shows" data-cx="45" id="gtrBtn" style="animation-delay:1.25s" aria-label="Guitar: shows">
+          <svg width="130" height="236" viewBox="0 0 130 236" aria-hidden="true">
+            <path d="M45 206 L22 236 M45 206 L68 236 M45 206 V236" stroke="#fff" stroke-width="1.5"/>
+            <path d="M30 70 H60" stroke="#fff" stroke-width="1.5"/>
+            <rect x="41" y="18" width="8" height="120" fill="#5A2E14" stroke="#0A0F2E" stroke-width="1"/>
+            <path d="M37 2 H53 L55 22 H35 Z" fill="#0A0F2E" stroke="#fff" stroke-width="1"/>
+            <path d="M22 150 C14 128 22 112 30 118 L36 132 H54 L60 118 C68 112 76 128 68 150 C78 172 70 202 45 204 C20 202 12 172 22 150 Z" fill="#B3221A" stroke="#0A0F2E" stroke-width="1.5"/>
+            <path d="M32 140 C40 150 50 150 58 140 L60 160 C52 172 38 172 30 160 Z" fill="#0A0F2E" opacity=".85"/>
+            <rect x="34" y="148" width="22" height="6" rx="1" fill="#F3E9D2"/><rect x="34" y="168" width="22" height="6" rx="1" fill="#F3E9D2"/>
+            <rect x="36" y="184" width="18" height="3" fill="#D9DEEA"/><circle cx="62" cy="182" r="2.5" fill="#F2C14E"/><circle cx="64" cy="192" r="2.5" fill="#F2C14E"/>
+            <g class="strings"><path d="M43 18 V186 M45 18 V186 M47 18 V186" stroke="#fff" stroke-width=".6" opacity=".9"/></g>
+            <!-- ticket stub hung off the headstock: counts upcoming shows -->
+            <path d="M54 9 L100 30" stroke="#fff" stroke-width="1"/>
+            <g class="tag">
+              <g transform="rotate(7 100 30)">
+                <rect x="78" y="30" width="44" height="54" rx="2" fill="#F3E9D2" stroke="#0A0F2E" stroke-width="1.2"/>
+                <rect x="78" y="30" width="44" height="13" rx="2" fill="#F2C14E" stroke="#0A0F2E" stroke-width="1.2"/>
+                <circle cx="100" cy="35" r="2" fill="#0A0F2E"/>
+                <path d="M81 46 H119" stroke="#0A0F2E" stroke-width="1" stroke-dasharray="2 2" opacity=".6"/>
+                <circle class="bgfill" cx="78" cy="46" r="3" fill="#1426E8"/><circle class="bgfill" cx="122" cy="46" r="3" fill="#1426E8"/>
+                <text id="showCount" x="100" y="69" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="-1" fill="#0A0F2E">–</text>
+                <text id="showWord" x="100" y="79" text-anchor="middle" font-family="Inter Tight, Arial, sans-serif" font-weight="700" font-size="6" letter-spacing="1.5" fill="#E23B2E">SHOWS</text>
+              </g>
+            </g>
+          </svg>
+          <span class="lab gtrlab" style="top:256px">shows</span>
+        </button>
       </div>
-    </section>
 
-    </div><!-- /.depths -->
 
-  </main>
+      <div class="el capwrap" style="--lx:450px;--ly:300px;--px:198px;--py:356px"><div class="teasecap" id="teasecap" aria-live="polite"></div></div>
 
-  <footer class="footer">
-    <span class="footer-brand">Something Blue</span>
-    <nav class="footer-links" id="footerLinks" aria-label="Elsewhere"></nav>
-    <div class="footer-meta">
-      <small>© <span id="year"></span> Something Blue</small>
-      <small class="footer-credit">Made with 🫶 by Joe Dattilo</small>
+      <!-- drum kit -->
+      <div class="el" style="--lx:450px;--ly:350px;--px:198px;--py:424px;--ps:.9">
+        <button class="gear kit drop" id="kitBtn" style="animation-delay:1.4s" aria-label="Drum kit: play">
+          <svg width="360" height="240" viewBox="0 0 360 240" aria-hidden="true">
+            <path d="M318 34 V240 M300 240 L318 222 L336 240" fill="none" stroke="#fff" stroke-width="1.5"/>
+            <g class="cym"><ellipse cx="318" cy="32" rx="46" ry="7" fill="#F2C14E" stroke="#0A0F2E" stroke-width="1"/><circle cx="318" cy="31" r="4" fill="#C99A2E"/></g>
+            <path d="M44 66 V240 M26 240 L44 222 L62 240" fill="none" stroke="#fff" stroke-width="1.5"/>
+            <rect x="110" y="62" width="54" height="38" rx="2" fill="#E23B2E" stroke="#0A0F2E" stroke-width="1.2"/><path d="M110 96 H164" stroke="#fff" stroke-width="2"/>
+            <rect x="118" y="72" width="3" height="12" fill="#fff"/><rect x="153" y="72" width="3" height="12" fill="#fff"/>
+            <ellipse class="hit" cx="137" cy="62" rx="27" ry="6" fill="#fff" stroke="#0A0F2E" stroke-width="1.2"/>
+            <rect x="184" y="62" width="54" height="38" rx="2" fill="#E23B2E" stroke="#0A0F2E" stroke-width="1.2"/><path d="M184 96 H238" stroke="#fff" stroke-width="2"/>
+            <rect x="192" y="72" width="3" height="12" fill="#fff"/><rect x="227" y="72" width="3" height="12" fill="#fff"/>
+            <ellipse class="hit" cx="211" cy="62" rx="27" ry="6" fill="#fff" stroke="#0A0F2E" stroke-width="1.2"/>
+            <path d="M262 232 V240 M302 232 V240" stroke="#fff" stroke-width="1.5"/>
+            <rect x="256" y="150" width="52" height="82" rx="2" fill="#E23B2E" stroke="#0A0F2E" stroke-width="1.2"/><path d="M256 228 H308" stroke="#fff" stroke-width="2"/>
+            <rect x="263" y="170" width="3" height="14" fill="#fff"/><rect x="263" y="200" width="3" height="14" fill="#fff"/><rect x="298" y="170" width="3" height="14" fill="#fff"/><rect x="298" y="200" width="3" height="14" fill="#fff"/>
+            <ellipse class="hit" cx="282" cy="150" rx="26" ry="6" fill="#fff" stroke="#0A0F2E" stroke-width="1.2"/>
+            <path d="M74 170 L64 240 M120 170 L130 240" stroke="#fff" stroke-width="1.5"/>
+            <rect x="64" y="144" width="66" height="26" rx="2" fill="#D9DEEA" stroke="#0A0F2E" stroke-width="1.2"/>
+            <path d="M70 148 V166 M80 148 V166 M90 148 V166 M100 148 V166 M110 148 V166 M120 148 V166" stroke="#0A0F2E" stroke-width=".6" opacity=".4"/>
+            <ellipse class="hit" cx="97" cy="144" rx="33" ry="6" fill="#fff" stroke="#0A0F2E" stroke-width="1.2"/>
+            <circle cx="180" cy="164" r="74" fill="#E23B2E" stroke="#0A0F2E" stroke-width="1.5"/>
+            <circle cx="180" cy="164" r="66" fill="#fff" stroke="#0A0F2E" stroke-width="1"/>
+            <rect x="177" y="92" width="6" height="8" fill="#fff"/><rect x="177" y="228" width="6" height="8" fill="#fff"/><rect x="108" y="161" width="8" height="6" fill="#fff"/><rect x="244" y="161" width="8" height="6" fill="#fff"/>
+            <g transform="translate(180 164) scale(.5) translate(-100 -100)">
+              <path d="M18 100 C60 52 140 52 182 100 C140 148 60 148 18 100 Z" fill="#fff"/>
+              <defs><clipPath id="kitEye"><path d="M22 97 C60 89 140 89 178 97 L182 100 C140 148 60 148 18 100 Z"/></clipPath></defs>
+              <g clip-path="url(#kitEye)"><g transform="translate(100 106) scale(1.3) translate(-100 -106)">
+                <!-- logo pending: the iris just says it -->
+                <circle cx="100" cy="106" r="32" fill="#1426E8"/>
+                <text x="100" y="104" text-anchor="middle" font-family="'Archivo Black', 'Arial Black', sans-serif" font-size="11" fill="#fff">LOGO</text>
+                <text x="100" y="115" text-anchor="middle" font-family="'Archivo Black', 'Arial Black', sans-serif" font-size="7.4" fill="#fff">PENDING</text>
+              </g></g>
+              <path d="M22 97 C60 89 140 89 178 97" fill="none" stroke="#0A0F2E" stroke-width="6" stroke-linecap="round"/>
+              <path d="M18 100 C60 52 140 52 182 100 C140 148 60 148 18 100 Z" fill="none" stroke="#0A0F2E" stroke-width="6"/>
+            </g>
+            <g class="cym"><ellipse cx="44" cy="62" rx="40" ry="5" fill="#F2C14E" stroke="#0A0F2E" stroke-width="1"/><ellipse cx="44" cy="68" rx="40" ry="5" fill="#F2C14E" stroke="#0A0F2E" stroke-width="1"/></g>
+            <ellipse class="ring" cx="97" cy="144" rx="33" ry="6" fill="none" stroke="#fff" stroke-width="2"/>
+            <ellipse class="ring r2" cx="282" cy="150" rx="26" ry="6" fill="none" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- mic -->
+      <div class="el" style="--lx:846px;--ly:360px;--px:350px;--py:770px">
+        <button class="gear mic drop" data-k="say" data-cx="35" style="animation-delay:1.55s" aria-label="Microphone: contact">
+          <svg width="70" height="230" viewBox="0 0 70 230" aria-hidden="true">
+            <path d="M35 44 V230 M16 230 H54" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M35 44 L50 32" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="44" y="20" width="12" height="22" rx="3" fill="#0A0F2E" stroke="#fff" stroke-width="1" transform="rotate(38 50 31)"/>
+            <circle cx="58" cy="18" r="11" fill="#D9DEEA" stroke="#0A0F2E" stroke-width="1.2"/>
+            <path d="M50 14 H66 M49 19 H67 M51 24 H65 M58 8 V28" stroke="#0A0F2E" stroke-width=".6" opacity=".5"/>
+          </svg>
+          <span class="lab miclab" style="top:248px">contact</span>
+        </button>
+      </div>
+
+      <!-- camera -->
+      <div class="el" style="--lx:966px;--ly:344px;--px:470px;--py:779px;--ps:.9">
+        <button class="gear cam drop" data-k="videos" data-cx="90" style="animation-delay:1.7s" aria-label="Camera: on tape">
+          <svg width="190" height="246" viewBox="0 0 190 246" aria-hidden="true">
+            <path d="M90 122 L46 246 M90 122 V246 M90 122 L134 246" stroke="#fff" stroke-width="1.5"/>
+            <rect x="72" y="116" width="36" height="10" rx="2" fill="#0A0F2E" stroke="#fff" stroke-width="1"/>
+            <rect x="46" y="34" width="44" height="18" rx="3" fill="#0A0F2E" stroke="#fff" stroke-width="1.2"/>
+            <rect x="26" y="50" width="120" height="68" rx="6" fill="#0A0F2E" stroke="#fff" stroke-width="1.5"/>
+            <rect x="36" y="62" width="40" height="26" rx="2" fill="#1426E8" stroke="#fff" stroke-width=".8"/>
+            <text x="40" y="104" font-family="Inter Tight, Arial, sans-serif" font-weight="700" font-size="8" letter-spacing="1.5" fill="#fff">REC</text>
+            <circle class="rec" cx="130" cy="64" r="5" fill="#FF3B2E"/>
+            <rect x="146" y="64" width="26" height="42" rx="3" fill="#0A0F2E" stroke="#fff" stroke-width="1.2"/>
+            <ellipse cx="172" cy="85" rx="7" ry="21" fill="#8FA4FF" stroke="#fff" stroke-width="1.2"/>
+            <ellipse cx="173" cy="80" rx="2" ry="6" fill="#fff" opacity=".8"/>
+          </svg>
+          <span class="lab camlab" style="top:264px">on tape</span>
+        </button>
+      </div>
     </div>
-  </footer>
+    <div class="spot" id="spot" aria-hidden="true"></div>
+  </main>
+</div>
 
-  <script type="module" src="script.js"></script>
+<button class="intro" id="intro" aria-label="Enter the site">
+  <svg width="300" height="200" viewBox="10 40 180 120" aria-hidden="true" style="max-width:70vw;height:auto">
+    <defs><clipPath id="ic"><path d="M18 100 C60 52 140 52 182 100 C140 148 60 148 18 100 Z"/></clipPath></defs>
+    <g class="f">
+      <path d="M18 100 C60 52 140 52 182 100 C140 148 60 148 18 100 Z" fill="#fff"/>
+      <g clip-path="url(#ic)">
+        <!-- logo pending: the iris just says it -->
+        <circle cx="100" cy="106" r="32" fill="#1426E8"/>
+        <text x="100" y="104" text-anchor="middle" font-family="'Archivo Black', 'Arial Black', sans-serif" font-size="11" fill="#fff">LOGO</text>
+        <text x="100" y="115" text-anchor="middle" font-family="'Archivo Black', 'Arial Black', sans-serif" font-size="7.4" fill="#fff">PENDING</text>
+        <path d="M0 0 H200 V86 C150 79 50 79 0 86 Z" fill="#fff"/>
+      </g>
+    </g>
+    <path class="d" pathLength="1000" d="M18 100 C60 52 140 52 182 100 C140 148 60 148 18 100 Z" fill="none" stroke="#0A0F2E" stroke-width="3" stroke-linejoin="round"/>
+    <path class="d" pathLength="1000" d="M30 88 C65 79 135 79 170 88" fill="none" stroke="#0A0F2E" stroke-width="3" stroke-linecap="round" style="animation-delay:.9s"/>
+  </svg>
+</button>
+
+<aside class="panel" id="panel" hidden aria-live="polite">
+  <button class="close" id="close">close</button>
+  <h2 id="pTitle">listen</h2>
+  <div class="photo"><img id="pImg" alt="" src=""></div>
+  <div class="lines" id="pLines"></div>
+</aside>
+
+<script src="script.js"></script>
 </body>
 </html>
