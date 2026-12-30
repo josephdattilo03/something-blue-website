@@ -260,13 +260,14 @@
     cap.textContent = song.name;
     timers.push(setTimeout(function(){ blink(); cap.classList.add('show'); }, 1200));
     timers.push(setTimeout(function(){ cap.classList.remove('show'); }, 5200));
+    timers.push(setTimeout(function(){ if (groove) groove.stop(); }, 5000 + Math.random() * 3000));   // a 5-8 second taste, then fade out
     kit.classList.add('playing');
     state.dark = true; sync();   // music on: the stage goes to showtime
     function stop(fade){
       cancelAnimationFrame(raf); kit.classList.remove('playing','thump');
       state.dark = false; sync();
       timers.forEach(clearTimeout); cap.classList.remove('show');
-      if (fade){ gain.gain.setTargetAtTime(0, AC.currentTime, .12); setTimeout(function(){ audio.pause(); }, 600); }
+      if (fade){ gain.gain.setTargetAtTime(0, AC.currentTime, .12); setTimeout(function(){ if (!groove && !loading) audio.pause(); }, 600); }   // skip the pause if a new clip already started
       groove = null;
     }
     audio.onended = function(){ if (groove) stop(false); };
