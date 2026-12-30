@@ -214,7 +214,6 @@
   function playGroove(){
     if (groove){ groove.stop(); return; }
     if (loading) return;
-    if (state.dark){ state.dark = false; sync(); return; }   // showtime with no music (no songs yet): second click ends it
     state.played = true;
     state.dark = true; sync();   // showtime starts on the click; the music joins once it has loaded
     AC = AC || new (window.AudioContext || window.webkitAudioContext)();
@@ -237,7 +236,7 @@
       audio.src = song.url;
       return audio.play().then(function(){ return song; });
     }).then(function(song){ loading = false; start(song); })
-      .catch(function(e){ loading = false; kit.classList.remove('playing'); console.error('Drum kit:', e); });
+      .catch(function(e){ loading = false; kit.classList.remove('playing'); state.dark = false; sync(); console.error('Drum kit:', e); });   // no song played, so leave showtime
   }
 
   function start(song){
