@@ -1,0 +1,36 @@
+name: Sync photos and songs from Google Drive
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"   # every 6 hours
+  workflow_dispatch: {}      # "Run workflow" button on the Actions tab, to sync right now
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-drive
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg and ImageMagick
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg imagemagick
+
+      - name: Copy new files from Drive
+        env:
+          DRIVE_API_KEY: ${{ secrets.DRIVE_API_KEY }}
+        run: python3 .github/scripts/sync_drive.py
+
+      - name: Commit changes
+        run: |
+          git add media.json assets/media
+          if git diff --cached --quiet; then echo "Nothing new in Drive."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Sync photos and songs from Google Drive"
+          git push
